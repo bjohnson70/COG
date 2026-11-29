@@ -2,9 +2,9 @@
 document_id: COG-STD-005
 title: COG Shared Information-Presentation Standard
 status: Active
-version: 1.1
+version: 1.2
 owner: COG Project
-last_updated: 2026-11-15
+last_updated: 2026-11-28
 applies_to:
   - COG
   - Projects adopting COG
@@ -498,6 +498,12 @@ by this standard:
 - GitHub-optional onboarding.
 - Practitioner Discovery adoption.
 - Project-specific templates, workflows, business rules, or status models.
+
+[ADR-0004](../governance/ADR-0004-dependency-neutral-framework-architecture.md)
+and [COG-STD-006](CORE_PORTABILITY_STANDARD.md) subsequently establish the
+dependency-neutral Core architecture and bootstrap requirements. This
+presentation standard does not implement a public bootstrap or establish
+GitHub-optional onboarding implementation.
 
 ## 15. References
 

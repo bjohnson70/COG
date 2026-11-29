@@ -2,9 +2,9 @@
 document_id: COG-ROAD-001
 title: COG Roadmap
 status: Active
-version: 1.0
+version: 1.1
 owner: COG Project
-last_updated: 2026-09-22
+last_updated: 2026-11-28
 applies_to:
        - COG
 depends_on:
@@ -54,6 +54,8 @@ The initial COG baseline now includes:
 - [ADR-0001 COG Operating Model](../governance/ADR-0001-cog-operating-model.md)
 - [GitHub Development Workflow](../development/GITHUB_WORKFLOW.md)
 - [Document Catalog](../DOCUMENT_CATALOG.md)
+- [ADR-0004: Dependency-Neutral Framework Architecture](../governance/ADR-0004-dependency-neutral-framework-architecture.md)
+- [COG Core Portability Standard](../standards/CORE_PORTABILITY_STANDARD.md)
 
 Reusable starting points also include the [ADR Template](../templates/ADR_TEMPLATE.md)
 and [Project README Template](../templates/PROJECT_README_TEMPLATE.md). Templates
@@ -105,9 +107,11 @@ document remains authoritative for detailed promotion and adoption rules.
 
 ## Local Context and Portable Execution - Future Design
 
-The following items remain exploratory and under evaluation. They are not
-adopted standards, mandatory COG modules, or requirements for project
-repository structures.
+The implementation and design items below remain exploratory and under
+evaluation unless separately authorized. They do not establish mandatory COG
+modules or project repository structures. Dependency-neutral Core architecture
+and portability requirements are established by ADR-0004 and COG-STD-006;
+their publication does not itself implement a public bootstrap.
 
 ### Local Filing Model
 
@@ -167,17 +171,18 @@ Officer, or other consumers without changing the underlying evidence.
 
 ### LLM and Execution Portability
 
-Evaluate requirements that allow COG to operate across different LLM and
-execution environments. COG should avoid unnecessary dependency on one LLM
-vendor, Python, a specific programming language, executable code, or one
-connector platform.
+[ADR-0004](../governance/ADR-0004-dependency-neutral-framework-architecture.md)
+and [COG-STD-006](../standards/CORE_PORTABILITY_STANDARD.md) establish the
+dependency-neutral, provider-agnostic Core direction. Implementation choices
+and their validation remain subject to separate authorization.
 
 ### Markdown Portability
 
-Evaluate Markdown as the portable human-readable and LLM-readable foundation
-for COG definitions where executable tooling is unavailable. Executable
-automation may enhance implementations but should not become an unnecessary
-prerequisite for consuming core COG guidance.
+Markdown is the canonical Core bootstrap source under
+[ADR-0004](../governance/ADR-0004-dependency-neutral-framework-architecture.md)
+and [COG-STD-006](../standards/CORE_PORTABILITY_STANDARD.md). A public
+bootstrap implementation and any optional automation remain separate work
+requiring authorization and appropriate validation.
 
 ### Skill Invocation
 
@@ -194,7 +199,7 @@ Slash commands are not standardized at this stage.
 | Security guidance or a Security Standard | DEFER UNTIL DEMONSTRATED NEED | Project-specific security remains project authority unless a reusable COG-level need is demonstrated. |
 | Validation | ESTABLISHED AT PRINCIPLE LEVEL | Proportional validation is governed by the GitHub Development Workflow and related Active standards. |
 | Validation automation | EVALUATE THROUGH ADOPTION | Evaluate lightweight automation after repeated validation patterns emerge; do not promise an Automation Standard. |
-| Project initialization | EVALUATE THROUGH ADOPTION | Determine whether repeated startup needs justify guidance, a template, lightweight automation, or no additional artifact. |
+| Project initialization | ARCHITECTURE ESTABLISHED; IMPLEMENTATION FUTURE | ADR-0004 and COG-STD-006 establish Core bootstrap direction. Public bootstrap implementation and optional tooling require separate authorization. |
 | Release management | DEFER UNTIL DEMONSTRATED NEED | Commit and push are separate, but COG does not need a universal release model now. |
 | Standalone maintenance standard | DEFER / ABSORBED INTO EXISTING GUIDANCE | Current Documentation, Repository, and GitHub Workflow documents cover the initial baseline. Reconsider only if adoption reveals recurring gaps. |
 | Compliance guidance | DEFER UNTIL DEMONSTRATED NEED | No reusable cross-project compliance need has been established. |
@@ -202,8 +207,27 @@ Slash commands are not standardized at this stage.
 | Additional templates | EVALUATE THROUGH ADOPTION | Add only when repeated authoring needs demonstrate reusable value. |
 | Universal repository-layout standard | DO NOT PLAN | Repository Standard governs outcomes rather than identical physical structures. |
 
-No candidate capability in this table is an approved standard, mandatory
-project requirement, or guaranteed deliverable.
+This table describes planning dispositions. It does not itself approve an
+implementation, create a mandatory project requirement, or guarantee a
+deliverable; applicable Active governance remains authoritative.
+
+## Dependency-Neutral Architecture - Follow-on Work
+
+ADR-0004 and COG-STD-006 are published governance, not completed bootstrap
+or report implementations. Potential follow-on work, subject to separate
+owner authorization and evidence, includes:
+
+- Synchronizing materially affected governance references.
+- Implementing the public Markdown bootstrap as a separate workstream.
+- Implementing a portable F3 report example without weakening its reporting
+  semantics, separately from the public bootstrap.
+- Independently validating applicable implementation and presentation
+  outcomes, including unavailable or pending evidence.
+- Considering release and publication only through separately authorized
+  gates after applicable validation.
+
+This list records possible follow-on work, not approved milestones or a
+publication commitment.
 
 ## Maintenance and Evolution - Ongoing
 

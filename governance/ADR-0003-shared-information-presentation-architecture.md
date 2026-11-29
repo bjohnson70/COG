@@ -2,9 +2,9 @@
 document_id: ADR-0003
 title: "Shared Information-Presentation Architecture"
 status: Active
-version: 1.0
+version: 1.1
 owner: COG Project
-last_updated: 2026-11-13
+last_updated: 2026-11-28
 ---
 
 # ADR-0003: Shared Information-Presentation Architecture
@@ -200,6 +200,15 @@ semantics.
 Version-pinned adoption and GitHub-optional onboarding remain separate future
 workstreams. This ADR does not establish their requirements or a universal
 adoption mechanism.
+
+**Subsequent informational note (v1.1):**
+
+Subsequently, [ADR-0004](ADR-0004-dependency-neutral-framework-architecture.md)
+established the dependency-neutral Core architecture and
+[COG-STD-006](../standards/CORE_PORTABILITY_STANDARD.md) established Core
+portability requirements. Those documents do not change this ADR's historical
+presentation decision or constitute an implementation of GitHub-optional
+onboarding.
 
 ## Rationale
 
