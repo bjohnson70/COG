@@ -6,6 +6,68 @@
 
 The Common Operations Guide (COG) is the reusable cross-project standards and governance layer for BSJ projects. It provides a concise home for practices that are genuinely shared across projects, so each project does not need to define or maintain duplicate guidance.
 
+## Adopt COG by reference
+
+Use COG, an individual standard, or other applicable guidance for a discrete activity or a broader project. Start with the relevant document below. Reference-based adoption requires no installation, separate bootstrap artifact, Markdown download or upload, repository integration, programming runtime, or particular AI provider. [ADR-0005](governance/ADR-0005-reference-based-framework-adoption.md) and [COG-STD-006](standards/CORE_PORTABILITY_STANDARD.md) establish the authoritative adoption and portability rules.
+
+### Find guidance for your task
+
+| Task | Where to start |
+| --- | --- |
+| Executive reports and operational reports | [COG-STD-005 · Information Presentation](standards/INFORMATION_PRESENTATION_STANDARD.md) |
+| Static dashboards | [COG-STD-005 · Information Presentation](standards/INFORMATION_PRESENTATION_STANDARD.md) |
+| Interactive dashboards | [COG-STD-005 · Information Presentation](standards/INFORMATION_PRESENTATION_STANDARD.md) |
+| Visual presentation and design | [COG-GDE-001 · Presentation Design Guide](guides/PRESENTATION_DESIGN_GUIDE.md) (advisory) |
+| Documentation | [COG-STD-004 · Documentation](standards/DOCUMENTATION_STANDARD.md) |
+| Repository organization | [COG-STD-001 · Repository](standards/REPOSITORY_STANDARD.md) |
+| Naming conventions | [COG-STD-002 · Naming](standards/NAMING_STANDARD.md) |
+| Architectural decisions | [COG-STD-003 · Decision Records](standards/DECISION_RECORD_STANDARD.md) |
+| AI-assisted and dependency-neutral adoption | [COG-STD-006 · Core Portability](standards/CORE_PORTABILITY_STANDARD.md) and [ADR-0005 · Reference-Based Adoption](governance/ADR-0005-reference-based-framework-adoption.md) |
+| Shared versus project-specific governance | [COG-GOV-001 · Shared vs. Project-Specific](governance/SHARED_VS_PROJECT_SPECIFIC.md) |
+| GitHub development workflow, when applicable | [COG-DEV-002 · GitHub Workflow](development/GITHUB_WORKFLOW.md) |
+| Complete controlled-document inventory | [Document Catalog](DOCUMENT_CATALOG.md) |
+| Planned development | [Roadmap](roadmap/ROADMAP.md) |
+
+### Using COG with an AI assistant
+
+These copyable examples are optional conveniences.
+
+**Reference-based adoption**
+
+```text
+Use the applicable guidance from https://github.com/bjohnson70/COG for [task].
+Identify the sources you accessed and disclose any applicable guidance you could not access.
+```
+
+**Create a report or dashboard**
+
+```text
+Use COG-STD-005 from https://github.com/bjohnson70/COG to draft a [report or dashboard]
+from [authorized sources]. Identify the applicable profile and flag missing evidence.
+```
+
+**Use COG in an existing project**
+
+```text
+Use applicable guidance from https://github.com/bjohnson70/COG for [project task].
+Keep project-specific rules and approvals in force and identify any conflicts or exceptions.
+```
+
+### Authority and evidence
+
+The README helps you find guidance. The [Document Catalog](DOCUMENT_CATALOG.md) identifies controlled documents, and each source retains its authority within its scope. [COG-STD-006](standards/CORE_PORTABILITY_STANDARD.md) distinguishes four evidence states:
+
+- **Referenced:** The source was identified.
+- **Accessed:** The relevant content was obtained.
+- **Applied:** Applicable guidance was used for the authorized task.
+- **Verified:** Sufficient applicable evidence was inspected or executed to determine conformance.
+
+If applicable guidance is inaccessible or required evidence is missing, disclose the gap and leave verification incomplete. Use the requirements you can substantiate.
+
+### Optional project initialization and recovery
+
+NEW and CONTINUE are optional capabilities used when requested and authorized. NEW establishes a governed work scope. CONTINUE resumes an existing authorized context while preserving decisions, approvals, evidence, and unresolved matters. Discrete activities can proceed without either.
+
 ## What COG Is
 
 COG defines reusable concepts, practices, and outcomes for project operations, development, documentation, repository organization, and governance. It is authoritative for the common practices it explicitly establishes.
@@ -47,24 +109,12 @@ Contributors and coding agents should inspect the applicable COG documents and t
 
 ## Relationship to Projects
 
+A COG reference does not authorize repository mutations, access to private data, or disclosure. Projects retain authority over their requirements, data, and approvals.
+
 Projects may adopt applicable COG standards and may supplement them with project-specific requirements. A project remains responsible for its own architecture, product decisions, requirements, and other concerns that are not genuinely reusable across BSJ projects.
 
 COG may evolve as projects provide evidence, but project history alone does not establish a COG standard. Changes to a shared practice belong in COG so that projects can reference one authoritative source.
 
 ## Current Status
 
-The initial COG baseline is established. The next phase is adoption and
-validation across applicable projects, using project experience as evidence for
-refinement and future COG capabilities.
-
-Security, AI-assisted development, device-aware workflow, automation, and maintenance standards are potential future capabilities unless and until an authoritative COG document implements them.
-
-## Navigation
-
-- Start with the [repository standard](standards/REPOSITORY_STANDARD.md) for shared repository conventions.
-- Read the [documentation standard](standards/DOCUMENTATION_STANDARD.md) for documentation guidance.
-- Read the [naming standard](standards/NAMING_STANDARD.md) for naming conventions.
-- Review the [document catalog](DOCUMENT_CATALOG.md) for the authoritative controlled-document inventory.
-- Review [shared versus project-specific governance](governance/SHARED_VS_PROJECT_SPECIFIC.md) when deciding where a rule belongs.
-- Follow the [GitHub development workflow](development/GITHUB_WORKFLOW.md) for repository work.
-- Check the [roadmap](roadmap/ROADMAP.md) for planned COG work.
+The published [reference-based adoption decision](governance/ADR-0005-reference-based-framework-adoption.md) and [Core Portability Standard](standards/CORE_PORTABILITY_STANDARD.md) establish reference-first adoption and optional portability. The [roadmap](roadmap/ROADMAP.md) tracks future work, including optional integrations, F3 report implementation, and cross-provider acceptance testing.
