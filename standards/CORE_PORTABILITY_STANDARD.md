@@ -2,9 +2,9 @@
 document_id: COG-STD-006
 title: COG Core Portability Standard
 status: Active
-version: 1.0
+version: 1.1
 owner: COG Project
-last_updated: 2026-11-20
+last_updated: 2026-11-30
 applies_to:
   - COG
   - Projects adopting COG
@@ -15,6 +15,7 @@ depends_on:
   - governance/ADR-0002-information-lifecycle-architecture.md
   - governance/ADR-0003-shared-information-presentation-architecture.md
   - governance/ADR-0004-dependency-neutral-framework-architecture.md
+  - governance/ADR-0005-reference-based-framework-adoption.md
 ---
 
 # COG Core Portability Standard
@@ -25,8 +26,8 @@ This standard defines minimum requirements for COG Core to remain usable
 without a mandatory programming runtime, development tool, package manager,
 operating system, repository service, IDE, or AI provider.
 
-It establishes portable adoption, Markdown bootstrap behavior, capability
-discovery, optional extensions, evidence-qualified validation, and public/private
+It establishes reference-based adoption, optional portability mechanisms,
+capability discovery, evidence-qualified validation, and public/private
 boundaries. It does not prescribe a provider, language, renderer, schema,
 filesystem, repository layout, or implementation framework.
 
@@ -46,37 +47,58 @@ Core adoption SHALL NOT require:
 - Browser automation or automated PDF generation.
 - A fixed dashboard, export format, or renderer.
 
-Markdown SHALL be the canonical and universal COG Core bootstrap source.
-Portable structured data MAY supplement Markdown but SHALL NOT replace the
-Markdown bootstrap or establish separate bootstrap authority.
+COG MAY be adopted by referencing applicable authoritative guidance.
+A separate bootstrap artifact SHALL NOT be a prerequisite for adoption.
+Users SHALL NOT be required to download, upload, copy, or maintain a
+Markdown file to adopt COG.
 
-## 3. Bootstrap Entry and NEW/CONTINUE
+Markdown and portable structured data MAY be used to maintain or deliver
+guidance. Optional representations SHALL identify their source and SHALL NOT
+establish competing authority. Their availability SHALL NOT become a Core
+prerequisite.
 
-An adopting implementation SHALL provide a Markdown bootstrap entry or an
-accessible delivery that derives from the canonical Markdown source.
+## 3. Reference-Based Adoption and Optional NEW/CONTINUE
 
-Equivalent accessible delivery mechanisms MAY supplement Markdown, but SHALL
-NOT replace the Markdown source or establish a separate bootstrap authority.
+A user MAY reference COG or an individual applicable standard for a
+specific activity or broader project scope. The COG README provides
+discovery and the Document Catalog identifies controlled documents. Neither
+replaces applicable authoritative requirements.
 
-The bootstrap SHALL identify:
+An implementation SHALL distinguish the following evidence states, which
+are not mandatory onboarding stages or maturity levels:
 
-- COG scope and applicable controlled documents.
-- User-authorized purpose and scope.
-- NEW or CONTINUE behavior.
-- Available capabilities.
-- Unavailable or unverified capabilities.
-- Project or Local Context authority.
-- Public/private boundaries.
-- Pending decisions and approvals.
-- Optional technologies and dependencies.
+- Referenced: a source was identified.
+- Accessed: the relevant source content was actually obtained.
+- Applied: applicable guidance was used for the authorized activity.
+- Verified: sufficient applicable evidence was inspected or executed to
+  determine conformance.
 
-NEW SHALL establish a new governed work scope.
+A reference SHALL NOT be treated as proof of access, access as proof of
+application, or application as proof of verified conformance. Applicable
+authoritative guidance SHALL be accessible before verified conformance to
+that guidance is claimed. Missing or incomplete authority SHALL be
+disclosed; requirements SHALL NOT be invented. Where required authority or
+evidence is unavailable, the affected verification outcome SHALL be
+INCOMPLETE. An implementation MAY offer an authorized accessible excerpt,
+copy, or other delivery, identifying known source, version, and limitations.
 
-CONTINUE SHALL resume an existing authorized context without silently
-recreating prior decisions, approvals, evidence, or unresolved matters.
+NEW and CONTINUE are optional project-management capabilities. When
+requested and authorized, NEW establishes a new governed work scope.
+When requested and authorized, CONTINUE resumes an existing context without
+silently recreating prior decisions, approvals, evidence, or unresolved
+matters. A discrete report, dashboard, documentation activity, or other
+task SHALL NOT require project initialization or a NEW/CONTINUE question
+merely because it references COG.
 
-GitHub-optional onboarding SHALL remain separate from public-bootstrap
-implementation. Repository access SHALL NOT be required for Core bootstrap.
+Source and version identification SHOULD be proportionate to the activity.
+An immutable version pin MAY be used, or applied where separately required
+by project or other applicable governance.
+
+A reference SHALL NOT authorize project or repository mutations or private
+information disclosure. Project authority, Local Context, public/private
+boundaries, pending approvals, and applicable limitations SHALL remain
+explicit where relevant. Optional technologies and their limitations SHALL
+be disclosed as required by section 5.
 
 ## 4. AI Capability Discovery
 
@@ -193,10 +215,11 @@ Implementations SHALL keep project evidence, identities, credentials, network
 details, protected personal data, confidential incidents, operational data,
 and proprietary sources within their authorized Local Context.
 
-A public bootstrap SHALL contain no private operational or protected data.
+Public COG documentation and optional public adoption representations SHALL
+contain no private operational or protected data.
 
-Public-bootstrap implementation SHALL be separately authorized from project
-report examples or F3 reporting implementation.
+Reference-based adoption and discovery implementation SHALL be separately
+authorized from project report examples and F3 reporting implementation.
 
 ## 10. Browser, Email, Print, and Cross-Medium Meaning
 
@@ -221,8 +244,7 @@ generation SHALL NOT become a Core requirement.
 
 ## 11. Accessibility and Platform Independence
 
-Documentation SHALL use readable Markdown and meaningful headings, labels,
-lists, tables, and text alternatives where relevant.
+Documentation SHALL use meaningful headings, labels, lists, tables, and text alternatives where relevant and supported by the applicable format. Markdown documentation SHALL use readable Markdown. These accessibility and documentation-format requirements do not require an adopter to create, supply, upload, or download a Markdown file.
 
 Applicable digital content SHOULD follow COG-STD-005's WCAG 2.2 Level AA
 design target. Accessibility SHALL remain medium-specific and SHALL not be
@@ -235,8 +257,10 @@ specific operating system, or provider-specific interface.
 
 A conforming implementation SHALL:
 
-1. Provide a canonical Markdown bootstrap entry.
-2. Support NEW and CONTINUE semantics.
+1. Permit adoption by reference without requiring a separate bootstrap
+   artifact or Markdown download or upload.
+2. Treat NEW and CONTINUE as optional and preserve their section 3 semantics
+   when those capabilities are requested and used.
 3. Discover and disclose relevant environment capabilities.
 4. Keep GitHub and repository hosting outside mandatory Core adoption.
 5. Preserve applicable COG semantic requirements.
@@ -247,9 +271,13 @@ A conforming implementation SHALL:
 10. Document optional technologies and dependencies.
 11. Document material exceptions and non-applicability.
 12. Avoid universalizing project-specific metrics or calendar rules.
+13. Distinguish reference, access, application, and verified conformance,
+    and disclose unavailable or incomplete applicable authority.
 
 Conformance is proportionate and profile-dependent. It does not require a
 particular runtime, provider, repository, filesystem, or output format.
+Verified conformance SHALL NOT be claimed when required applicable
+authority or evidence is unavailable.
 
 ## 13. Exceptions
 
@@ -269,18 +297,22 @@ An exception SHALL NOT convert INCOMPLETE evidence into PASS.
 The standard implements the owner-approved prospective D01-D10 architecture:
 
 - D01: dependency-neutral and AI-provider-agnostic COG Core.
-- D02: Markdown canonical bootstrap with portable structured data.
+- D02: reference-based adoption; Markdown and portable structured data
+  remain available without a mandatory bootstrap artifact, as refined by
+  ADR-0005.
 - D03: capability discovery and explicit unavailable-functionality disclosure.
 - D04: Python, GitHub, APIs, and comparable technologies as optional
   extensions.
 - D05: COG-STD-006 as the controlled portability standard.
-- D06: ADR-0004 as the architectural decision record.
+- D06: ADR-0004 as the original architectural decision record, with its
+  specified adoption provisions partially superseded by ADR-0005.
 - D07: preservation of existing F3 reporting semantics without universalizing
   them.
 - D08: temporary retention of Python artifacts, with replacement reserved for
   a future separately authorized gate.
 - D09: evidence-qualified PASS, FAIL, and INCOMPLETE validation.
-- D10: separation of public-bootstrap and F3 report-example implementation.
+- D10: separation of reference-based public adoption and discovery from F3
+  report-example implementation.
 
 These mappings state conformance to owner approval; they do not reconstruct or
 assert historical F2 decision provenance.
@@ -297,3 +329,4 @@ assert historical F2 decision provenance.
 - [ADR-0002](../governance/ADR-0002-information-lifecycle-architecture.md)
 - [ADR-0003](../governance/ADR-0003-shared-information-presentation-architecture.md)
 - [ADR-0004](../governance/ADR-0004-dependency-neutral-framework-architecture.md)
+- [ADR-0005](../governance/ADR-0005-reference-based-framework-adoption.md)

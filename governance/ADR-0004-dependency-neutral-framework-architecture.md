@@ -2,9 +2,9 @@
 document_id: ADR-0004
 title: "Dependency-Neutral Framework Architecture"
 status: Active
-version: 1.0
+version: 1.1
 owner: COG Project
-last_updated: 2026-11-20
+last_updated: 2026-11-30
 ---
 
 # ADR-0004: Dependency-Neutral Framework Architecture
@@ -43,6 +43,22 @@ COG-STD-005 and ADR-0003 identify universal NEW/CONTINUE bootstrap,
 GitHub-optional onboarding, and common presentation automation as deferred
 workstreams. This ADR establishes the dependency-neutral architectural
 direction and must not be treated as public-bootstrap implementation.
+
+## Partial Supersession Notice
+
+[ADR-0005: Reference-Based Framework Adoption](ADR-0005-reference-based-framework-adoption.md)
+partially supersedes this ADR's universal Markdown bootstrap requirement,
+its Core-wide NEW/CONTINUE requirement, the default recommendation that
+adopting projects provide a Markdown bootstrap, and the affected D02 and
+bootstrap-specific D10 wording. ADR-0005 identifies the precise affected
+provisions and controls future adoption for that scope.
+
+This ADR remains Active and its decision remains Accepted for unaffected
+requirements, including dependency neutrality, capability and limitation
+disclosure, project authority, public/private boundaries, evidence,
+reporting semantics, and separation of adoption from F3 implementation.
+Its original context, decision date, alternatives, and rationale remain
+unchanged as historical evidence.
 
 ## Decision
 
